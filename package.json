@@ -1,0 +1,54 @@
+{
+  "name": "dsh-web-speech-input",
+  "version": "1.0.0",
+  "description": "Microphone speech-to-text input for the DeepSeek Harness Web UI",
+  "type": "module",
+  "main": "./host.mjs",
+  "exports": {
+    ".": "./host.mjs",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "host.mjs",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/leozou320-ai/dsh-web-speech-input.git"
+  },
+  "bugs": {
+    "url": "https://github.com/leozou320-ai/dsh-web-speech-input/issues"
+  },
+  "homepage": "https://github.com/leozou320-ai/dsh-web-speech-input#readme",
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "speech-recognition",
+    "voice-input",
+    "web-speech-api"
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ],
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}
